@@ -1,0 +1,107 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+.badge-success {
+    background-color: #dcfce7 !important;
+    color: #166534 !important;
+}
+.badge-warning {
+    background-color: #ffedd5 !important;
+    color: #c2410c !important;
+}
+.badge-danger {
+    background-color: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+.badge-info {
+    background-color: #e0f2fe !important; 
+    color: #0369a1 !important;            
+}
+
+.side-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px; 
+    display: flex;
+    align-items: center; 
+    gap: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+    transition: transform 0.2s ease;
+}
+
+.side-card:hover {
+    transform: translateY(-2px); 
+}
+
+.side-card.primary {
+    background: #eff6ff !important;
+    border-color: #bfdbfe !important;
+}
+.side-card.success {
+    background: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+}
+.side-card.purple {
+    background: #f3e8ff !important;
+    border-color: #d8b4fe !important;
+}
+.side-card.danger {
+    background: #fee2e2 !important;
+    border-color: #fca5a5 !important;
+}
+.side-card.warning {
+    background: #fffbeb !important;
+    border-color: #fde68a !important;
+}
+
+.card-icon-container {
+    width: 44px;
+    height: 44px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    flex-shrink: 0; /* Không cho vòng tròn bị bóp méo khi thu nhỏ màn hình */
+}

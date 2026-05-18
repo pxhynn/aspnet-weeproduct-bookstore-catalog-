@@ -1,0 +1,141 @@
+@model BookStatsViewModel
+@{
+    ViewData["Title"] = "Báo Cáo Tổng Quan Thống Kê Kho";
+}
+
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="page-title text-primary fw-bold">Thống Kê Hàng Tồn Kho</h2>
+        <p class="page-description text-muted">Tổng quan tình hình tồn kho của nhà sách.</p>
+    </div>
+    <a class="btn btn-light border shadow-sm" href="/Books">← Quay lại danh sách</a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-5 g-3 mb-4">
+    <div class="col">
+        <div class="side-card primary h-100 shadow-sm">
+            <div class="card-icon-container">
+                <span class="fs-5">📘</span>
+            </div>
+            <div>
+                <h6 class="text-secondary small fw-bold mb-1" style="font-size: 12px;">Tổng số loại đầu sách</h6>
+                <h3 class="fw-extrabold text-primary my-0" style="font-size: 24px;">@Model.TotalBookTitles</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="side-card success h-100 shadow-sm">
+            <div class="card-icon-container">
+                <span class="fs-5">🟩</span>
+            </div>
+            <div>
+                <h6 class="text-secondary small fw-bold mb-1" style="font-size: 12px;">Tổng số lượng bản sách</h6>
+                <h3 class="fw-extrabold text-success my-0" style="font-size: 24px;">@Model.TotalQuantity</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="side-card purple h-100 shadow-sm">
+            <div class="card-icon-container">
+                <span class="fs-5">💰</span>
+            </div>
+            <div>
+                <h6 class="text-secondary small fw-bold mb-1" style="font-size: 12px;">Tổng vốn tồn kho</h6>
+                <h3 class="fw-extrabold my-0" style="color: #6f42c1; font-size: 20px; letter-spacing: -0.5px;">
+                    @Model.TotalInventoryValueText 
+                    <span class="badge bg-white border-0 py-1 px-2 ms-1 align-middle" style="color: #6f42c1 !important; font-size: 11px;">VND</span>
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="side-card danger h-100 shadow-sm">
+            <div class="card-icon-container">
+                <span class="fs-5">❌</span>
+            </div>
+            <div>
+                <h6 class="text-secondary small fw-bold mb-1" style="font-size: 12px;">Sách đã hết hàng</h6>
+                <h3 class="fw-extrabold text-danger my-0" style="font-size: 24px;">@Model.OutOfStockCount</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="side-card warning h-100 shadow-sm">
+            <div class="card-icon-container">
+                <span class="fs-5">⚠️</span>
+            </div>
+            <div>
+                <h6 class="text-secondary small fw-bold mb-1" style="font-size: 12px;">Đầu sách cần nhập gấp</h6>
+                <h3 class="fw-extrabold text-warning my-0" style="font-size: 24px;">@Model.NeedReorderCount</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card p-4 mb-4 border-0 shadow-sm" style="background-color: #eff6ff; border-left: 5px solid #2563eb !important; border-radius: 12px;">
+    <div class="d-flex align-items-start gap-3">
+        <div class="fs-3">ℹ️</div>
+        <div>
+            <h5 class="fw-bold text-dark mb-2">Đánh giá tình hình tồn kho</h5>
+            @if (Model.OutOfStockCount > 0 || Model.NeedReorderCount > 0)
+            {
+                <h6 class="fw-bold mb-2" style="color: #c2410c;">Một số sản phẩm gần hết hàng. Nên lập kế hoạch nhập thêm.</h6>
+                <p class="text-muted mb-0" style="font-size: 15px;">
+                    Hiện tại có <strong class="text-dark">@Model.OutOfStockCount</strong> sản phẩm đã hết hàng và <strong class="text-dark">@Model.NeedReorderCount</strong> sản phẩm đang ở mức tồn kho thấp hoặc bằng mức tối thiểu.
+                </p>
+                <p class="text-primary small mb-0 mt-1 fw-semibold">Hãy kiểm tra danh sách sản phẩm để xem chi tiết.</p>
+            }
+            else
+            {
+                <h6 class="fw-bold text-success mb-1">Tồn kho hiện tại đang ổn định.</h6>
+                <p class="text-muted mb-0 small">Toàn bộ danh mục đầu sách đều ở mức lưu lượng lưu kho an toàn.</p>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-2">
+    <div class="col-md-6">
+        <h5 class="fw-bold text-secondary mb-3" style="font-size: 16px;">Chi tiết theo trạng thái</h5>
+        <table class="table table-bordered bg-white shadow-sm align-middle">
+            <tbody>
+                <tr>
+                    <td class="text-muted"><span class="text-success me-2">●</span> Sản phẩm còn hàng (tồn kho > mức tối thiểu)</td>
+                    <td class="text-end fw-bold text-dark" style="width: 15%;">@(Model.TotalBookTitles - Model.OutOfStockCount - Model.NeedReorderCount)</td>
+                </tr>
+                <tr>
+                    <td class="text-muted"><span class="text-warning me-2">●</span> Sản phẩm cần nhập thêm (tồn kho ≤ mức tối thiểu)</td>
+                    <td class="text-end fw-bold text-dark">@Model.NeedReorderCount</td>
+                </tr>
+                <tr>
+                    <td class="text-muted"><span class="text-danger me-2">●</span> Sản phẩm đã hết hàng (tồn kho = 0)</td>
+                    <td class="text-end fw-bold text-dark">@Model.OutOfStockCount</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="col-md-6">
+        <h5 class="fw-bold text-secondary mb-3" style="font-size: 16px;">Giá trị tồn kho</h5>
+        <table class="table table-bordered bg-white shadow-sm align-middle">
+            <tbody>
+                <tr>
+                    <td class="text-muted">Giá trị tồn kho cao nhất</td>
+                    <td class="text-end fw-bold text-success">@Model.MaxInventoryValueText</td>
+                </tr>
+                <tr>
+                    <td class="text-muted">Giá trị tồn kho trung bình mỗi sản phẩm</td>
+                    <td class="text-end fw-bold text-primary">@Model.AvgInventoryValueText</td>
+                </tr>
+                <tr>
+                    <td class="text-muted">Số lượng trung bình mỗi sản phẩm</td>
+                    <td class="text-end fw-bold text-dark">@Model.AvgQuantityPerTitle.ToString("N2")</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
