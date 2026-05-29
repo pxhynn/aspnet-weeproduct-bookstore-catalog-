@@ -1,30 +1,51 @@
 ﻿@{
-    ViewData["Title"] = "Trang Chủ - Bookstore Catalog";
+    ViewData["Title"] = "Trang Chủ - Bookstore System";
 }
 
-<div class="lab-hero text-center my-5">
-    <h1 class="display-4 fw-bold text-primary">ASP.NET Core MVC Lab02</h1>
-    <p class="lead text-muted">Bài Lab này hướng dẫn xây dựng một website MVC cơ bản để hiển thị danh mục đầu sách và tình trạng tồn kho.</p>
-</div>
+<div class="lab-hero" style="text-align: center; padding: 32px 0 24px; max-width: 800px; margin: 0 auto;">
+    <h1 style="font-size: 42px; font-weight: 800; margin-bottom: 16px; color: #0f172a;">
+        ASP.NET Core MVC Lab02
+    </h1>
+    <p style="font-size: 18px; color: #374151; margin-bottom: 24px;">
+        Bài Lab này hướng dẫn xây dựng một website MVC cơ bản <br />
+        để hiển thị danh mục đầu sách và tình trạng tồn kho.
+    </p>
 
-<div class="info-panel p-4 bg-light rounded-3 mb-4 border" style="background-color: #eff6ff !important; border-color: #bfdbfe !important;">
-    <h4 class="fw-bold text-dark">Mục tiêu chính của Lab02</h4>
-    <p class="mb-0 text-secondary">Hiểu và sử dụng Controller, ViewModel và Razor Syntax để hiển thị dữ liệu trong ASP.NET Core MVC.</p>
-</div>
+    <div class="info-panel" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 20px 24px; margin: 24px 0; text-align: left;">
+        <h4 style="font-weight: 700; color: #1e40af; margin-bottom: 6px; font-size: 16px;">
+            Mục tiêu chính của Lab02
+        </h4>
+        <p style="margin: 0; color: #1e40af; font-size: 15px;">
+            Hiểu và sử dụng Controller, ViewModel và Razor Syntax để hiển thị dữ liệu trong ASP.NET Core MVC.
+        </p>
+    </div>
 
-<div class="my-4">
-    <h3 class="fw-bold mb-3">Luồng xử lý chính trong MVC</h3>
-    <ol class="list-group list-group-numbered shadow-sm">
-        <li class="list-group-item py-3">User gửi request đến URL.</li>
-        <li class="list-group-item py-3">Controller Action nhận request.</li>
-        <li class="list-group-item py-3">Controller gọi Service để lấy dữ liệu.</li>
-        <li class="list-group-item py-3">Controller chuyển dữ liệu sang ViewModel.</li>
-        <li class="list-group-item py-3">View dùng Razor để render HTML và trả về cho trình duyệt.</li>
-    </ol>
-</div>
+    <div style="text-align: left; margin-top: 32px;">
+        <h3 style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 16px;">
+            Luồng xử lý chính trong MVC
+        </h3>
+        <ol class="flow-list" style="list-style: none; padding-left: 0;">
+            <li style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 10px; padding: 12px 16px; font-size: 15px; color: #374151;">
+                1. User gửi request đến URL.
+            </li>
+            <li style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 10px; padding: 12px 16px; font-size: 15px; color: #374151;">
+                2. Controller Action nhận request.
+            </li>
+            <li style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 10px; padding: 12px 16px; font-size: 15px; color: #374151;">
+                3. Controller gọi Service để lấy dữ liệu.
+            </li>
+            <li style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 10px; padding: 12px 16px; font-size: 15px; color: #374151;">
+                4. Controller chuyển dữ liệu sang ViewModel.
+            </li>
+            <li style="background: white; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 10px; padding: 12px 16px; font-size: 15px; color: #374151;">
+                5. View dùng Razor để render HTML và trả về cho trình duyệt.
+            </li>
+        </ol>
+    </div>
 
-<div class="text-center mt-5">
-    <a class="btn btn-primary btn-lg px-5 py-3 shadow shadow-sm text-uppercase fw-bold" href="/Books">
-        Đi đến Bookstore Catalog
-    </a>
+    <div class="text-center" style="margin-top: 32px;">
+        <a class="btn btn-primary btn-lg" href="/Books" style="display: inline-block; padding: 12px 28px; border-radius: 8px; background: #2563eb; color: white; font-weight: 600; font-size: 16px; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);">
+            Đi đến Bookstore Catalog
+        </a>
+    </div>
 </div>

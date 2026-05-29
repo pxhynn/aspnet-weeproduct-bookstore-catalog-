@@ -22,6 +22,50 @@ public class BookService
 
     public Book? GetById(int id) => _books.FirstOrDefault(b => b.Id == id);
 
+    //Lọc dữ liệu (+ Publisher)
+    public List<Book> SearchBooks(string? keyword, decimal? minPrice)
+    {
+        var query = _books.AsEnumerable();
+
+        if (!string.IsNullOrWhiteSpace(keyword))
+        {
+            query = query.Where(b => 
+                b.Title.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                b.Genre.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                b.Isbn.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                b.Publisher.Contains(keyword, StringComparison.OrdinalIgnoreCase)); // Làm thêm Bài tập 1
+        }
+
+        if (minPrice.HasValue)
+        {
+            query = query.Where(b => b.UnitPrice >= minPrice.Value);
+        }
+
+        return query.ToList();
+    }
+
+    //Thêm sách mới
+    public Book CreateBook(BookCreateViewModel model)
+    {
+        var nextId = _books.Count == 0 ? 1 : _books.Max(b => b.Id) + 1;
+        
+        var newBook = new Book
+        {
+            Id = nextId,
+            Isbn = model.Isbn, // Làm thêm Bài tập 2
+            Title = model.Title,
+            Genre = model.Genre,
+            Publisher = model.Publisher,
+            UnitPrice = model.UnitPrice,
+            Quantity = model.Quantity,
+            MinStock = model.MinStock,
+            LastUpdatedAt = DateTime.Now
+        };
+
+        _books.Add(newBook);
+        return newBook;
+    }
+    
     public BookStatsViewModel GetStats()
     {
         var totalTitles = _books.Count;

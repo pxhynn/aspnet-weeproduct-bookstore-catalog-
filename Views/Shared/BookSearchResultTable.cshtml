@@ -1,0 +1,31 @@
+@model List<BookListItemViewModel>
+
+<table class="table" style="width: 100%; border-collapse: collapse; background: white; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">
+    <thead style="background: #1e293b; color: white;">
+        <tr>
+            <th style="padding: 14px; text-align: left;">Tên Đầu Sách</th>
+            <th style="padding: 14px; text-align: left;">Thể Loại</th>
+            <th style="padding: 14px; text-align: left;">Nhà Xuất Bản</th>
+            <th style="padding: 14px; text-align: right;">Giá Bìa</th>
+            <th style="padding: 14px; text-align: center;">Trạng Thái</th>
+            <th style="padding: 14px; text-align: center;">Thao Tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 14px; font-weight: 600;">@item.Title</td>
+                <td style="padding: 14px;">@item.Genre</td>
+                <td style="padding: 14px; color: #64748b;" class="small">@item.Publisher</td>
+                <td style="padding: 14px; text-align: right; font-weight: 700;" class="text-primary">@item.PriceText</td>
+                <td style="padding: 14px; text-align: center;">
+                    <span class="badge @item.StockStatusClass">@item.StockStatus</span>
+                </td>
+                <td style="padding: 14px; text-align: center;">
+                    <a class="btn btn-sm btn-light" asp-controller="Books" asp-action="Detail" asp-route-id="@item.Id" style="padding: 6px 12px; font-size: 13px;">Xem</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

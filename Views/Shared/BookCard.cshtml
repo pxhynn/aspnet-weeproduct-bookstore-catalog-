@@ -1,0 +1,17 @@
+@model BookListItemViewModel
+
+<div class="book-card">
+    <div>
+        <h3>@Model.Title</h3>
+        <p class="book-meta"><strong>Mã ISBN:</strong> @Model.Isbn</p>
+        <p class="book-meta"><strong>Thể loại:</strong> @Model.Genre</p>
+        <p class="book-meta"><strong>Nhà xuất bản:</strong> @Model.Publisher</p>
+        <p class="book-price">@Model.PriceText</p>
+        <p class="book-meta">Số lượng tồn: <strong class="text-dark">@Model.Quantity cuốn</strong></p>
+    </div>
+    
+    <div class="card-actions" style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <span class="badge @Model.StockStatusClass">@Model.StockStatus</span>
+        <a class="btn btn-sm btn-light" asp-controller="Books" asp-action="Detail" asp-route-id="@Model.Id">Chi Tiết</a>
+    </div>
+</div>

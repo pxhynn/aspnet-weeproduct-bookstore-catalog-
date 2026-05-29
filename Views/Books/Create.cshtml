@@ -1,0 +1,83 @@
+@model BookCreateViewModel
+@{
+    ViewData["Title"] = "Nhập Kho Sách Mới";
+}
+
+<div class="page-header" style="margin-bottom: 28px;">
+    <h2 style="font-size: 32px; font-weight: 800; color: #1e293b;">Thêm Đầu Sách Vào Hệ Thống</h2>
+    <p style="color: #64748b;">Mẫu form sử dụng phương thức POST an toàn kết hợp cơ chế tự động ràng buộc dữ liệu Model Binding.</p>
+</div>
+
+<div class="form-layout">
+    <form class="form-box" asp-controller="Books" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        
+        <div asp-validation-summary="ModelOnly" class="text-danger" style="background: #fef2f2; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-weight: 600;"></div>
+
+        <div class="form-group">
+            <label asp-for="Isbn">Mã Quốc Tế (ISBN)</label>
+            <input asp-for="Isbn" class="form-control" placeholder="Ví dụ: 978-604-1-1234-5" />
+            <span asp-validation-for="Isbn" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Title">Tên Đầu Sách Sản Phẩm</label>
+            <input asp-for="Title" class="form-control" placeholder="Nhập tên sách hoặc tên thiết bị..." />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Genre">Thể Loại / Nhóm Sản Phẩm</label>
+            <input asp-for="Genre" class="form-control" placeholder="Ví dụ: Toán Học, Thiết Bị Hỗ Trợ..." />
+            <span asp-validation-for="Genre" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Publisher">Nhà Xuất Bản / Nhà Cung Cấp</label>
+            <input asp-for="Publisher" class="form-control" placeholder="Ví dụ: NXB Giáo Dục, Sony Vietnam..." />
+            <span asp-validation-for="Publisher" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="UnitPrice">Giá Bìa Phân Phối (VND)</label>
+            <input asp-for="UnitPrice" type="number" class="form-control" placeholder="Ví dụ: 125000" />
+            <span asp-validation-for="UnitPrice" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Quantity">Số Lượng Nhập Kho Ban Đầu</label>
+            <input asp-for="Quantity" type="number" class="form-control" placeholder="Ví dụ: 10" />
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MinStock">Ngưỡng Tồn Tối Thiểu (Cảnh báo nhập hàng)</label>
+            <input asp-for="MinStock" type="number" class="form-control" placeholder="Ví dụ: 3" />
+            <span asp-validation-for="MinStock" class="text-danger"></span>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 28px;">
+            <button class="btn" type="submit" style="flex: 2;">Lưu Thêm Vào Kho</button>
+            <a class="btn btn-secondary" asp-controller="Books" asp-action="Index" style="flex: 1;">Hủy</a>
+        </div>
+    </form>
+
+    <div>
+        <div class="info-box" style="margin-bottom: 20px;">
+            <h4 style="font-weight: 700; color: #1e293b; margin-bottom: 8px;">Cơ chế kiểm soát Model Binding</h4>
+            <p style="font-size: 14px; color: #475569; line-height: 1.6;">
+                Khi người dùng nhấn nút lưu, nhân ứng dụng ASP.NET Core sẽ tự động ánh xạ toàn bộ các cặp khóa-giá trị tương ứng trong thẻ form vào đối tượng <code>BookCreateViewModel</code> dựa trên thuộc tính <code>asp-for</code>.
+            </p>
+        </div>
+        <div class="info-box" style="background: #f0fdf4; border-color: #bbf7d0;">
+            <h4 style="font-weight: 700; color: #166534; margin-bottom: 8px;">Xác thực dữ liệu phía Client</h4>
+            <p style="font-size: 14px; color: #166534; line-height: 1.6;">
+                Khối lệnh tập lệnh Scripts được nhúng ở cuối View này kích hoạt thư viện JQuery Validation, cho phép kiểm tra định dạng dữ liệu ngay tại trình duyệt trước khi đẩy gói dữ liệu về Server.
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

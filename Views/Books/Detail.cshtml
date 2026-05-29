@@ -3,106 +3,73 @@
     ViewData["Title"] = "Chi Tiết Đầu Sách";
 }
 
-<div class="page-header d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h2 class="page-title text-primary fw-bold">Thông Tin Cuốn Sách</h2>
-        <p class="page-description text-muted">Thông tin chi tiết của sản phẩm trong kho.</p>
-    </div>
-    <a class="btn btn-light border shadow-sm" href="/Books">← Quay lại danh sách</a>
-</div>
-
-<div class="row detail-layout">
-    <div class="col-md-8">
-        <table class="table table-bordered bg-white shadow-sm align-middle">
-            <tbody>
-                <tr>
-                    <th class="w-25 bg-light text-secondary fw-semibold">ID</th>
-                    <td>@Model.Id</td>
-                </tr>
-                <tr>
-                    <th class="bg-light text-secondary fw-semibold">SKU (ISBN)</th>
-                    <td class="font-monospace fw-bold">@Model.Isbn</td>
-                </tr>
-                <tr>
-                    <th class="bg-light text-secondary fw-semibold">Tên sản phẩm</th>
-                    <td class="fw-bold text-primary fs-5">@Model.Title</td>
-                </tr>
-                <tr>
-                    <th class="bg-light text-secondary fw-semibold">Nhóm sản phẩm</th>
-                    <td>@Model.Genre</td>
-                </tr>
-                <tr>
-                    <th class="bg-light text-secondary fw-semibold">Nhà cung cấp</th>
-                    <td>@Model.Publisher</td>
-                </tr>
-                <tr>
-                    <th class="bg-light text-secondary fw-semibold">Giá bán</th>
-                    <td class="fw-bold text-dark">@Model.PriceText</td>
-                </tr>
-                <tr>
-                    <th class="bg-light text-secondary fw-semibold">Số lượng tồn kho</th>
-                    <td>@Model.Quantity cuốn</td>
-                </tr>
-                <tr>
-                    <th class="bg-light text-secondary fw-semibold">Mức tồn tối thiểu</th>
-                    <td>@Model.MinStock cuốn</td>
-                </tr>
-                <tr>
-                    <th class="bg-light text-secondary fw-semibold">Giá trị tồn kho</th>
-                    <td class="text-success fw-bold">@Model.InventoryValueText</td>
-                </tr>
-                <tr>
-                    <th class="bg-light text-secondary fw-semibold">Trạng thái</th>
-                    <td>
-                        <span class="badge @Model.StockStatusClass">
-                            @Model.StockStatus
-                        </span>
-                    </td>
-                </tr>
-                <tr>
-                    <th class="bg-light text-secondary fw-semibold">Gợi ý nhập hàng</th>
-                    <td class="text-muted fst-italic">@Model.ReorderSuggestion</td>
-                </tr>
-                <tr>
-                    <th class="bg-light text-secondary fw-semibold">Cập nhật lần cuối</th>
-                    <td>@Model.LastUpdatedText</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+<div class="container my-4" style="max-width: 650px; margin: 0 auto;">
     
-    <div class="col-md-4">
-        <div class="side-card warning shadow-sm">
-            <div class="card-icon-container">
-                <span class="fs-5">🛒</span>
-            </div>
-            <div>
-                <h5 class="text-secondary small fw-bold mb-1" style="font-size: 13px;">Trạng thái tồn kho</h5>
-                <h3 class="fw-extrabold my-1" style="color: #c2410c; font-size: 24px;">@Model.StockStatus</h3>
-                <p class="small text-muted mb-0" style="font-size: 12px; line-height: 1.4;">@Model.ReorderSuggestion</p>
-            </div>
-        </div>
+    <div class="page-header mb-4" style="border-bottom: 2px solid #f1f5f9; padding-bottom: 12px;">
+        <h2 class="text-primary fw-bold" style="font-size: 26px;">📖 Hồ Sơ Chi Tiết Sách</h2>
+        <p class="text-muted mb-0" style="font-size: 14px;">Thông tin nghiệp vụ chi tiết được trích xuất từ hệ thống quản lý kho đầu sách.</p>
+    </div>
 
-        <div class="side-card info shadow-sm">
-            <div class="card-icon-container">
-                <span class="fs-5">💵</span>
-            </div>
-            <div>
-                <h5 class="text-secondary small fw-bold mb-1" style="font-size: 13px;">Giá trị tồn kho hiện tại</h5>
-                <h3 class="fw-extrabold text-primary my-1" style="font-size: 24px;">@Model.InventoryValueText</h3>
-                <p class="small text-muted mb-0" style="font-size: 12px; line-height: 1.4;">Tính theo giá bán và số lượng tồn kho hiện có.</p>
-            </div>
-        </div>
+    <div class="shadow-sm bg-white p-4 border" style="border-radius: 16px;">
+        
+        <h4 class="fw-bold mb-4 text-dark" style="font-size: 18px; border-left: 4px solid #2563eb; padding-left: 10px;">
+            Thuộc tính sản phẩm sách
+        </h4>
 
-        <div class="side-card success shadow-sm">
-            <div class="card-icon-container">
-                <span class="fs-5">📅</span>
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+            
+            <div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #f8fafc;">
+                <span style="color: #64748b; font-size: 15px;">Mã định danh Quốc tế (ISBN)</span>
+                <span class="font-monospace fw-bold text-dark" style="font-size: 15px;">@Model.Isbn</span>
             </div>
-            <div>
-                <h5 class="text-secondary small fw-bold mb-1" style="font-size: 13px;">Cập nhật lần cuối</h5>
-                <h3 class="fw-extrabold text-success my-1" style="font-size: 21px;">@Model.LastUpdatedText</h3>
-                <p class="small text-muted mb-0" style="font-size: 12px; line-height: 1.4;">Thông tin sản phẩm được cập nhật gần nhất.</p>
+
+            <div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #f8fafc;">
+                <span style="color: #64748b; font-size: 15px;">Tên Đầu Sách Sản Phẩm</span>
+                <span class="fw-bold text-dark" style="font-size: 15px; text-align: right; max-width: 60%;">@Model.Title</span>
             </div>
+
+            <div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #f8fafc;">
+                <span style="color: #64748b; font-size: 15px;">Thể Loại / Nhóm Danh Mục</span>
+                <span class="badge bg-light text-dark px-2.5 py-1.5 rounded-pill" style="border: 1px solid #e2e8f0; font-size: 13px; font-weight: 600;">@Model.Genre</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #f8fafc;">
+                <span style="color: #64748b; font-size: 15px;">Nhà Xuất Bản / Đối Tác</span>
+                <span class="text-secondary fw-semibold" style="font-size: 15px;">@Model.Publisher</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #f8fafc;">
+                <span style="color: #64748b; font-size: 15px;">Giá Phân Phối Hệ Thống</span>
+                <span class="fw-bold text-primary" style="font-size: 16px;">@Model.UnitPrice.ToString("#,##0") VND</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #f8fafc;">
+                <span style="color: #64748b; font-size: 15px;">Số Lượng Tồn Kho Hiện Thực</span>
+                <span class="fw-bold text-dark" style="font-size: 15px;">@Model.Quantity cuốn</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #f8fafc;">
+                <span style="color: #64748b; font-size: 15px;">Định Mức Cảnh Báo Nhập Gấp</span>
+                <span class="fw-semibold text-danger" style="font-size: 15px;">Dưới @Model.MinStock cuốn</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #f8fafc;">
+                <span style="color: #64748b; font-size: 15px;">Tình Trạng Nghiệp Vụ Kho</span>
+                <span class="fw-bold" style="font-size: 15px; color: #d97706;">⚠️ @Model.StockStatus</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; padding: 16px 0;">
+                <span style="color: #64748b; font-size: 15px;">Ghi Nhận Biến Động Cuối Cùng</span>
+                <span class="text-success fw-medium" style="font-size: 14px;">📅 @Model.LastUpdatedAt.ToString("dd/MM/yyyy HH:mm")</span>
+            </div>
+
         </div>
     </div>
+
+    <div class="mt-4 text-start">
+        <a class="btn btn-secondary px-4 fw-bold" asp-controller="Books" asp-action="Index" style="border-radius: 8px; padding: 10px 24px; font-size: 14px;">
+            🔙 Quay về danh sách kho
+        </a>
+    </div>
+
 </div>
